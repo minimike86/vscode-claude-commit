@@ -1,0 +1,93 @@
+{
+  "name": "claude-commit",
+  "displayName": "Claude Commit",
+  "description": "Generate Conventional Commits messages from staged changes using your local Claude Code CLI.",
+  "version": "0.1.0",
+  "publisher": "minimike86",
+  "author": {
+    "name": "minimike86",
+    "email": "minimike86@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/minimike86/vscode-claude-commit#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minimike86/vscode-claude-commit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/minimike86/vscode-claude-commit/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "AI"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "conventional commits",
+    "claude",
+    "ai",
+    "scm"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#181825",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeCommit.generate",
+        "title": "Generate commit message",
+        "category": "Claude Commit",
+        "icon": "$(sparkle)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "claudeCommit.generate",
+          "group": "navigation@1",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Commit",
+      "properties": {
+        "claudeCommit.cliPath": {
+          "type": "string",
+          "default": "claude",
+          "description": "Path to the Claude Code CLI. Change this if `claude` isn't on the PATH VS Code sees."
+        },
+        "claudeCommit.maxDiffBytes": {
+          "type": "number",
+          "default": 60000,
+          "description": "Truncate the staged diff above this many bytes so large refactors don't blow the prompt window."
+        },
+        "claudeCommit.extraInstructions": {
+          "type": "string",
+          "default": "",
+          "description": "Optional extra guidance appended to the prompt (e.g. ticket prefix conventions)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "package": "vsce package",
+    "install:ext": "pwsh -NoProfile -File scripts/install.ps1",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
